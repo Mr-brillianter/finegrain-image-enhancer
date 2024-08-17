@@ -4,7 +4,7 @@ emoji: 🖼️🪄
 colorFrom: pink
 colorTo: indigo
 sdk: gradio
-sdk_version: 4.38.1
+sdk_version: 4.41.0
 app_file: src/app.py
 pinned: false
 short_description: Clarity AI Upscaler Reproduction
