@@ -117,7 +117,7 @@ nvidia-nvjitlink-cu12==12.6.85
     # via torch
 nvidia-nvtx-cu12==12.6.77
     # via torch
-orjson==3.10.16
+orjson==3.10.17
     # via gradio
 packaging==25.0
     # via gradio
