@@ -4,7 +4,6 @@ import gradio as gr
 import pillow_heif
 import spaces
 import torch
-from gradio_imageslider import ImageSlider
 from huggingface_hub import hf_hub_download
 from PIL import Image
 from refiners.fluxion.utils import manual_seed
@@ -15,24 +14,15 @@ from enhancer import ESRGANUpscaler, ESRGANUpscalerCheckpoints
 pillow_heif.register_heif_opener()
 pillow_heif.register_avif_opener()
 
+
 TITLE = """
-<div style="
-  background-color: #f08c00;
-  color: #212529;
-  padding: 0.5rem 1rem;
-  font-size: 1.25rem;
-" align="center">
-  🥳 We're launching our API! It's way faster and more accurate than this space, so check it out!
-  <a href="https://finegrain.ai/?utm_source=hf&utm_campaign=image-enhancer" target="_blank">Try it now for free</a>
-  using our Editor app! 🚀
-</div>
 <h1>Finegrain Image Enhancer</h1>
 <p>
-  Turn low resolution images into high resolution versions with added generated details (your image will be modified).
-</p>
-<p>
-  <a href="https://discord.gg/zFKg5TjXub" target="_blank">[Discord]</a>
-  <a href="https://github.com/finegrain-ai" target="_blank">[GitHub]</a>
+    Transform low-resolution images into stunning high-resolution versions with intelligently generated details.
+</p><p>
+    For premium-quality results,
+    <a href="https://chat.finegrain.ai?utm_source=hf&utm_campaign=enhancer">try Finegrain Chat</a>
+    — it's free to test!
 </p>
 """
 
@@ -154,7 +144,7 @@ with gr.Blocks() as demo:
             input_image = gr.Image(type="pil", label="Input Image")
             run_button = gr.ClearButton(components=None, value="Enhance Image")
         with gr.Column():
-            output_slider = ImageSlider(label="Before / After")
+            output_slider = gr.ImageSlider(label="Before / After", max_height=1500, show_fullscreen_button=False)
             run_button.add(output_slider)
 
     with gr.Accordion("Advanced Options", open=False):
@@ -270,8 +260,9 @@ with gr.Blocks() as demo:
         inputs=[input_image],
         outputs=output_slider,
         fn=process,
-        cache_examples="lazy",
+        cache_examples=True,
+        cache_mode="lazy",
         run_on_click=False,
     )
 
-demo.launch(share=False)
+demo.launch(share=False, ssr_mode=False)

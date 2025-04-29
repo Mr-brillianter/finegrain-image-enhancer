@@ -6,9 +6,8 @@ authors = [
     { name = "Laurent Fainsin", email = "laurent@lagon.tech" }
 ]
 dependencies = [
-    "gradio>=4.42.0",
+    "gradio>=5.27.1",
     "pillow>=10.4.0",
-    "gradio-imageslider>=0.0.20",
     "pillow-heif>=0.18.0",
     "refiners @ git+https://github.com/finegrain-ai/refiners",
     "spaces>=0.29.3",
